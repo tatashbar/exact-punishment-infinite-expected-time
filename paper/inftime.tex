@@ -1,0 +1,602 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs,array}
+\usepackage{enumitem}
+\usepackage[hidelinks,hyperfootnotes=false,pdftitle={When Exact Punishment Takes Infinite Expected Time},pdfauthor={Tohid Atashbar}]{hyperref}
+\usepackage{etoolbox}
+\DeclareTextCommandDefault{\textasteriskcentered}{\ensuremath{*}}
+\DeclareTextCommandDefault{\textbullet}{\ensuremath{\bullet}}
+\DeclareTextCommandDefault{\textsection}{\ensuremath{\mathsection}}
+\renewcommand{\baselinestretch}{1.213}
+\AtBeginEnvironment{table}{\renewcommand{\baselinestretch}{1}\selectfont}
+\makeatletter
+\renewcommand\@biblabel[1]{}
+\renewenvironment{thebibliography}[1]{\section*{References}%
+  \list{}{\usecounter{enumiv}\setlength{\labelwidth}{0pt}\setlength{\labelsep}{0pt}\setlength{\leftmargin}{1.5em}%
+  \setlength{\itemindent}{-1.5em}\setlength{\itemsep}{3pt}\setlength{\parsep}{0pt}}%
+  \sloppy\clubpenalty4000\widowpenalty4000\sfcode`\.=\@m}{\endlist}
+\makeatother
+\setlength{\tabcolsep}{4.5pt}
+\setlength{\abovecaptionskip}{4pt}
+\setlength{\belowcaptionskip}{6pt}
+\setlength{\emergencystretch}{3em}
+\makeatletter\g@addto@macro\UrlBreaks{\do\_}\makeatother
+\urlstyle{tt}
+\renewcommand{\labelitemi}{$\bullet$}
+
+\newtheorem{mainthm}{Theorem}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\Prob}{\mathbb{P}}
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\Tend}{T_{\mathrm{end}}}
+\newcommand{\cA}{\mathcal{A}}
+\newcommand{\cW}{\mathcal{W}}
+
+\title{When Exact Punishment Takes Infinite Expected Time}
+\author{Tohid Atashbar\thanks{The views expressed in this paper are those of the author and do not necessarily
+represent the views of the IMF, its Executive Board, or IMF management.}}
+\date{Version v1.0, 11 December 2026}
+
+\makeatletter
+\renewcommand{\@fnsymbol}[1]{\ensuremath{\ifcase#1\or *\or \dagger\or \ddagger\else\@ctrerr\fi}}
+\makeatother
+\begin{document}
+\lefthyphenmin=2 \righthyphenmin=3
+\maketitle
+
+\begin{abstract}
+\noindent
+We construct a game with nine players and finitely many states and actions, with rational payoffs and transition probabilities, in which one enforcer must punish a unilateral deviation without learning in which of four hidden modes the deviation has placed the game. The enforcer watches a random walk whose law depends on the mode and decides when to stop it. Nash equilibrium of the prescribed path requires one stopping policy that gives every possible deviator exactly its prescribed payoff. Such a policy exists and is unique up to events of probability zero, and under it play ends with probability one after every unilateral deviation; yet after a deviation of either tester of one pair its expected duration is infinite. The reason is a stopped Hellinger identity: when the payoff bounds hold exactly, it rules out every voluntary stop before the first passage of a fair random walk to level one. If every deviator may gain at most $\eta$, the least worst-case expected duration is $2\sqrt{2/(\pi\log(5/3))}\,\sqrt{\log(1/\eta)}+O\bigl(\sqrt{\log\log(1/\eta)}\bigr)$ as $\eta\to0$, while the least deadline that holds with probability one lies between $\log(1/\eta)/\log(4/3)-6.64$ and $\log(1/\eta)/\log(4/3)+3$ for every $\eta\in(0,1)$. The long durations arise only after a deviation; prescribed play ends on the first date.
+\end{abstract}
+
+\noindent\textbf{Keywords:} stochastic games; Nash equilibrium; punishment; imperfect monitoring; multiple-environment Markov decision processes; sequential analysis; Hellinger affinity; first-passage times.
+
+\noindent\textbf{JEL codes:} C72, C73, D83.
+
+\section{Introduction}\label{sec:intro}
+
+In a Nash equilibrium the prescribed path is supported by what happens after a deviation: the other players must be able to hold every deviator to at most its prescribed payoff. When several players could deviate and the punisher cannot tell which of them did, one punishment has to serve all of them at once. If, in addition, each possible deviator has a partner whose payoff is one minus its own, the punishment must give each of them exactly its prescribed payoff, since a deviator who receives less would leave its partner a gain. We ask how long such an exact punishment must last, and how much time is saved when the exact payoff bounds are relaxed by a small amount $\eta$.
+
+\paragraph{The game.} Section~\ref{sec:model} defines a game with nine players and finitely many states and actions, with rational payoffs and transition probabilities. Eight \emph{testers} form four pairs, indexed by \emph{modes} $F,P,M,G$; the ninth player is an \emph{enforcer}. If all testers play Plain at the first date, the game ends at once. If exactly one tester signals, a monitor starts in the mode of the signaler's pair, and all players are told only that the monitor has started. At each later date the enforcer either stops, which ends the game with the mark $V$, or continues and observes a draw $U$ or $D$, or the terminal event $K$; the probabilities of these draws depend on the hidden mode. The mark $V$ pays every plus tester $1$ and every minus tester $0$; the event $K$ and perpetual continuation pay the reverse. The profile in which all testers play Plain and the enforcer uses a policy $\sigma$ is a Nash equilibrium if and only if the probability $v_i(\sigma)$ of the mark $V$ in mode $i$ equals a prescribed number $u_i$ for every mode, and it is an $\eta$-Nash equilibrium if and only if $|v_i(\sigma)-u_i|\le\eta$ for every mode (Proposition~\ref{prop:nash}). We call a policy \emph{exact} if $v_i(\sigma)=u_i$ for all four modes.
+
+\paragraph{The results.} Theorem~\ref{thm:main} has five parts. (a) An exact policy exists: stop at the first date at which the number of draws $U$ exceeds the number of draws $D$ by one. Under it play ends with probability one after every unilateral deviation. (b) It is the only exact policy up to events of probability zero: every exact policy, whatever its memory and randomization, induces the same law of play in every mode. (c) In mode $F$ the difference between the numbers of $U$ and $D$ is a fair random walk, and the exact punishment lasts until its first passage to level one, which is finite with probability one and has infinite mean. Hence every Nash equilibrium in which all testers play Plain answers a signal of pair $F$ with a punishment of infinite expected duration, and no enforcer with finitely many memory states and a rule that does not depend on the date can be exact (Corollary~\ref{cor:memory}). (d) If every deviator may gain at most $\eta$, the least worst-mode expected duration $D(\eta)$ is
+\[
+ D(\eta)=K\sqrt{\log(1/\eta)}+O\bigl(\sqrt{\log\log(1/\eta)}\bigr),\qquad K=2\sqrt{\frac{2}{\pi\log(5/3)}}\approx2.2327,
+\]
+as $\eta\downarrow0$, with an explicit lower bound for every $\eta\in(0,1)$, in closed form for $\eta\le e^{-5}$, and an explicit upper bound for $\eta\le e^{-61}$. (e) The least deadline $H(\eta)$ that holds with probability one in every mode satisfies
+\[
+ 2+\frac{\log(1/\eta)-\log12}{\log(4/3)}\ \le\ H(\eta)\ \le\ \Bigl\lceil\frac{\log(1/\eta)}{\log(4/3)}\Bigr\rceil+2
+\]
+for every $\eta\in(0,1)$. So a small relaxation makes the expected duration finite and of order $\sqrt{\log(1/\eta)}$, while a sure deadline needs order $\log(1/\eta)$. All these durations concern the punishment after a deviation; on the prescribed path the game ends on the first date.
+
+\paragraph{The mechanism.} The live draw probabilities of mode $G$ are the geometric means of those of modes $P$ and $M$. Whatever the enforcer does, the probability that it stops voluntarily after a given sequence of draws is therefore, in mode $G$, the geometric mean of the corresponding probabilities in modes $P$ and $M$. Summed over all sequences this says that $v_G$ is the Hellinger affinity of the laws of the voluntary stops in modes $P$ and $M$, and it gives the identity $v_P+4v_M-4v_G=\sum_h(\sqrt{a_h}-2\sqrt{b_h})^2$, where $a_h,b_h$ are the probabilities of stopping after the sequence $h$ in modes $P$ and $M$ (Lemma~\ref{lem:identity}). The targets make the left side zero, so every voluntary stop must occur after a sequence with $a_h=4b_h$, which means one more $U$ than $D$. No stop is forbidden at any single history; what rules out the early stops is one equality that involves all stopped sequences together. In mode $F$ there is no event $K$ and the target is $v_F=1$, so the enforcer must stop with probability one, and it can stop only after the walk has reached level one. With slack $\eta$ the same identity bounds the mode-$G$ probability of the stops at other levels by $9\eta$; such a stop after $t$ draws carries $(5/3)^t$ times as much probability in mode $F$ as in mode $G$, which leads to the mean of order $\sqrt{\log(1/\eta)}$. The deadline is limited instead by the paths of mode $M$ that survive $t$ draws, which have probability $(3/4)^t$, and stay below level one.
+
+\paragraph{What is added and what is not.} Section~\ref{sec:lit} describes the related work. The identity is a stopped form of the Hellinger affinity, a classical object of sequential analysis (\hyperlink{cite.gt1997}{Greenshtein and Torgersen}, \hyperlink{cite.gt1997}{1997}); the facts about first passages of the simple random walk are classical (\hyperlink{cite.feller1968}{Feller}, \hyperlink{cite.feller1968}{1968}), and we prove the ones we use; that exact probability targets for several objectives or several environments can require infinite memory is known (\hyperlink{cite.chen2013}{Chen et~al.}, \hyperlink{cite.chen2013}{2013}; \hyperlink{cite.rs2014}{Raskin and Sankur}, \hyperlink{cite.rs2014}{2014}). What is added is the game, the consequence of the identity for exact policies (uniqueness, and an infinite mean although play ends with probability one), and the two-sided bounds for the relaxed problem: the leading constant of $D(\eta)$, and the rate $1/\log(4/3)$ of $H(\eta)$, which is determined within a window of width less than $9.7$ for every $\eta$.
+
+\paragraph{Limits.} The results concern one game; nothing is claimed for other games. The upper bound for $D(\eta)$ is proved only for $\eta\le e^{-61}$, the lower and upper bounds for $D(\eta)$ differ by $O(\sqrt{\log\log(1/\eta)})$, and $H(\eta)$ is determined up to an additive constant only. The equilibrium notion is Nash equilibrium; subgame perfection is not considered. The game has an exact Nash equilibrium; the results concern only the duration of the punishment after a unilateral deviation, and equilibria in which some tester signals with positive probability are not studied. Section~\ref{sec:limits} lists all limits.
+
+\paragraph{Organization.} Section~\ref{sec:lit} describes the related work. Section~\ref{sec:model} defines the game, the enforcer's policies, the incentive conditions and the two duration measures, and states Theorem~\ref{thm:main}. Section~\ref{sec:tools} proves the stopped Hellinger identity and the facts about random walks that we use. Section~\ref{sec:exact} proves parts (a) to (c) and the corollary on finite memory, and Section~\ref{sec:relaxed} proves parts (d) and (e). Section~\ref{sec:code} describes the programs, and Section~\ref{sec:limits} lists what is not claimed.
+
+\section{Related work}\label{sec:lit}
+
+\paragraph{One policy for several hidden environments.} After a signal our game is a Markov decision process of the enforcer whose transition probabilities depend on a hidden mode that the enforcer never observes directly; it is a multiple-environment Markov decision process in the sense of \hyperlink{cite.rs2014}{Raskin and Sankur} (\hyperlink{cite.rs2014}{2014}), with four environments, stopping as the controlled action and the mark $V$ as the target. \hyperlink{cite.rs2014}{Raskin and Sankur} (\hyperlink{cite.rs2014}{2014}, Lemma~4 of the arXiv version) show that a Pareto-optimal vector of reachability probabilities in such a process may be achievable by a strategy with infinite memory and by no strategy with finite memory. They also show that a strategy can identify the environment with error probability $\varepsilon$ in expected time of order $\log(1/\varepsilon)$ (Section~5 of the arXiv version, an upper bound under their hypotheses). The order $\log(1/\eta)$ of our deadline is of the same kind; our expected duration is of the smaller order $\sqrt{\log(1/\eta)}$, and the exact problem has infinite expected duration although it ends with probability one. \hyperlink{cite.chen2013}{Chen et~al.} (\hyperlink{cite.chen2013}{2013}, Theorem~2 of the technical-report version) show that a randomized strategy with infinite memory may be needed to meet reachability targets for several objectives (in their example the targets force exact probabilities), even in stopping games, where every pair of strategies reaches a terminal state with probability one; in a finite stopping game termination is uniformly geometric (their proofs use a bound of this form), so expected durations are finite there. In our game the obstruction is the infinite mean, and the need for infinite memory follows from it (Corollary~\ref{cor:memory}). \hyperlink{cite.ekvy2008}{Etessami et~al.} (\hyperlink{cite.ekvy2008}{2008}) decide whether one policy of a single Markov decision process can meet several reachability probability thresholds at once; in our game the four modes are hidden environments, not states that the enforcer observes.
+
+\paragraph{Exact simulation by stopping.} Exact simulation of a prescribed function of an unknown probability by stopping on independent observations is the subject of Bernoulli factories (\hyperlink{cite.ko1994}{Keane and O'Brien}, \hyperlink{cite.ko1994}{1994}). \hyperlink{cite.np2005}{Nacu and Peres} (\hyperlink{cite.np2005}{2005}) characterize the functions that admit fast simulation, with exponentially decaying tails of the number of observations. Our enforcer has a related task on a finite set of environments, with a terminal event $K$ that it does not control, and the obstruction to a finite mean comes from the identity of Section~\ref{sec:tools}.
+
+\paragraph{Sequential analysis.} \hyperlink{cite.ww1948}{Wald and Wolfowitz} (\hyperlink{cite.ww1948}{1948}) prove that the sequential probability ratio test minimizes both expected sample sizes among tests with no larger error probabilities. \hyperlink{cite.gt1997}{Greenshtein and Torgersen} (\hyperlink{cite.gt1997}{1997}) relate the statistical information of sequential experiments, measured through Hellinger transforms of the experiments defined by stopping rules, to the expected number of observations. Our identity (Lemma~\ref{lem:identity}) is an instance of the Hellinger affinity of two laws stopped by the same rule; we use it as an equality that restricts where an exact policy may stop, and, with slack, as a bound on the probability of stops at the wrong level. The first-passage facts for the simple random walk (the reflection principle, the tail $2^{-t}\binom{t}{\lfloor t/2\rfloor}$ and the infinite mean) are classical (\hyperlink{cite.feller1968}{Feller}, \hyperlink{cite.feller1968}{1968}); we prove them in Lemma~\ref{lem:walk} to keep the constants explicit.
+
+\paragraph{Finite memory.} The stopping time of an enforcer with finitely many memory states has, in mode $F$, a discrete phase-type law. Such laws also describe the private clocks of prescribed players in Part~7 of a series on quitting games (\hyperlink{cite.atashbar2026g}{Atashbar}, \hyperlink{cite.atashbar2026g}{2026}), which uses elementary facts about them; Corollary~\ref{cor:memory} uses only that a phase-type law that is finite with probability one has a geometric tail. The game of this paper is not a quitting game, and no result of that series is used.
+
+\section{The game and the result}\label{sec:model}
+
+\subsection{The game}\label{sec:game}
+
+There are nine players: eight testers $(i,+)$ and $(i,-)$ for $i\in\mathcal I=\{F,P,M,G\}$, and one enforcer. The four indices are called \emph{modes}; the names stand for fair ($F$), plus ($P$), minus ($M$) and geometric mean ($G$). Put
+\[
+ (u_F,u_P,u_M,u_G)=\Bigl(1,\ \frac23,\ \frac16,\ \frac13\Bigr).
+\]
+
+\paragraph{The first date.} At date $1$ every tester chooses Plain or Signal; the enforcer has a single action. If every tester plays Plain, the game ends: tester $(i,+)$ receives $u_i$ and tester $(i,-)$ receives $1-u_i$, for every $i$. If two or more testers signal, the game ends and every tester receives $0$. If exactly one tester signals and it belongs to pair $i$, the game moves to the monitor in mode $i$. The transition depends on which tester signaled, but all players observe only that the monitor has started; in particular the enforcer does not observe the mode.
+
+\paragraph{The monitor.} In the monitor, the testers have a single action at every date. At each date $n\ge2$ at which the game is still running the enforcer chooses Stop or Continue. Stop ends the game with the mark $V$. Continue produces a draw from the set $\{U,D,K\}$ with the probabilities of Table~\ref{tab:kernel}, independently of all earlier draws given the mode. The draw is observed by all players. The draw $K$ ends the game with the mark $K$ at that date; after $U$ or $D$ the game continues to the next date. If the game never ends, the outcome is called Never.
+
+\begin{table}[ht]
+\centering
+\begin{tabular}{lccccc}
+\toprule
+Mode $i$ & $p_i(U)$ & $p_i(D)$ & $k_i=p_i(K)$ & $u_i$ \\
+\midrule
+$F$ & $1/2$ & $1/2$ & $0$ & $1$\\
+$P$ & $3/5$ & $3/20$ & $1/4$ & $2/3$\\
+$M$ & $3/20$ & $3/5$ & $1/4$ & $1/6$\\
+$G$ & $3/10$ & $3/10$ & $2/5$ & $1/3$\\
+\bottomrule
+\end{tabular}
+\caption{The draw probabilities of the monitor and the prescribed payoffs. Every row sums to one.}\label{tab:kernel}
+\end{table}
+
+\paragraph{Payoffs in the monitor.} Under the mark $V$ every plus tester $(j,+)$ receives $1$ and every minus tester $(j,-)$ receives $0$, for all $j\in\mathcal I$. Under the mark $K$ and under Never every plus tester receives $0$ and every minus tester receives $1$. The enforcer receives $0$ at every outcome of the game.
+
+The game has finitely many players, states and actions, rational payoffs and rational transition probabilities; its horizon is unbounded.
+
+\subsection{Policies of the enforcer and stopped masses}\label{sec:policies}
+
+The enforcer acts only in the monitor. Let $\cW=\bigcup_{t\ge0}\{U,D\}^t$ be the set of finite words over $\{U,D\}$, including the empty word. For $h=x_1\cdots x_t\in\cW$ write $|h|=t$, $S(h)=\#\{s:x_s=U\}-\#\{s:x_s=D\}$ for its \emph{score}, and $p_i(h)=\prod_{s=1}^tp_i(x_s)$. While the game is running at date $n$, the draws so far form a word $h$ with $|h|=n-2$, so the date is a function of the word.
+
+\begin{definition}[Policies]\label{def:policy}
+A \emph{policy} of the enforcer is a triple $\sigma=(\Omega,Q,s)$ of a probability space $(\Omega,Q)$, the private tape, and a map $s:\Omega\times\cW\to\{0,1\}$, measurable in $\omega$ for each word, with the meaning: after the word $h$ the enforcer stops if $s(\omega,h)=1$ and continues if $s(\omega,h)=0$. The tape is drawn once, independently of the mode and of the draws, with the same law $Q$ in every mode.
+\end{definition}
+
+Every strategy of the enforcer is of this form. A mixed strategy is a probability law $Q$ on the set $\{0,1\}^{\cW}$ of pure strategies; take $\Omega=\{0,1\}^{\cW}$ with the product $\sigma$-algebra and $s(\omega,h)=\omega(h)$. A behaviour strategy that stops after $h$ with probability $\beta(h)$ is the case in which $Q$ is the product of the Bernoulli laws with parameters $\beta(h)$, and strategies that use the date are included because the date is a function of the word. The enforcer has no information other than the start of the monitor, the words and the dates.
+
+\paragraph{The canonical construction.} Fix a policy $\sigma$ and a mode $i$. Take the product of $(\Omega,Q)$ with a sequence $X_1,X_2,\dots$ of independent draws with law $p_i$, independent of the tape, and let the $m$-th Continue reveal $X_m$. Write $\Prob^\sigma_i$ and $\E^\sigma_i$ for probability and expectation on this space. The draws after the end of the game are not observed; they are used in some proofs only. For every word $h$ let
+\[
+ \pi_\sigma(h)=Q\bigl\{\omega:\ s(\omega,h')=0\ \text{for every proper prefix } h' \text{ of } h,\ \ s(\omega,h)=1\bigr\}
+\]
+be the probability, over the tape, that the policy continues after every proper prefix of $h$ and stops after $h$. The event that the enforcer stops after the word $h$ is the intersection of this tape event with the event that the first $|h|$ draws form $h$ (in particular, none of them is $K$). By independence,
+\begin{equation}\label{eq:mass}
+ \Prob^\sigma_i(\text{stop after }h)=\pi_\sigma(h)\,p_i(h),\qquad v_i(\sigma):=\Prob^\sigma_i(V)=\sum_{h\in\cW}\pi_\sigma(h)\,p_i(h).
+\end{equation}
+The function $\pi_\sigma$ does not depend on the mode. We write
+\[
+ a_h=\pi_\sigma(h)p_P(h),\qquad b_h=\pi_\sigma(h)p_M(h),\qquad c_h=\pi_\sigma(h)p_G(h),\qquad f_h=\pi_\sigma(h)p_F(h)
+\]
+for the stopped masses in the four modes. They are all positive as soon as $\pi_\sigma(h)>0$, because every live draw probability in Table~\ref{tab:kernel} is positive.
+
+\subsection{Incentives}\label{sec:incentives}
+
+A profile is an \emph{$\eta$-Nash equilibrium} ($\eta\ge0$) if no player can raise its expected payoff by more than $\eta$ by a unilateral change of strategy; a Nash equilibrium is a $0$-Nash equilibrium.
+
+\begin{proposition}[The incentive conditions]\label{prop:nash}
+Let $\eta\ge0$ and let $\sigma$ be a policy. The profile in which every tester plays Plain and the enforcer uses $\sigma$ is an $\eta$-Nash equilibrium if and only if
+\begin{equation}\label{eq:caps}
+ |v_i(\sigma)-u_i|\le\eta\qquad\text{for all } i\in\mathcal I.
+\end{equation}
+In particular it is a Nash equilibrium if and only if $v_i(\sigma)=u_i$ for all $i$.
+\end{proposition}
+
+\begin{proof}
+Under the profile every tester plays Plain, so every tester $(i,+)$ receives $u_i$ and every tester $(i,-)$ receives $1-u_i$. Consider a unilateral deviation of tester $(i,+)$ that signals with probability $q\in[0,1]$. The other testers play Plain, so a signal is the only one and the game enters mode $i$. The enforcer observes only that the monitor has started and follows $\sigma$ with the tape law $Q$, which is the same in every mode. The deviator receives $1$ under $V$ and $0$ under $K$ and Never, so its expected payoff is $(1-q)u_i+qv_i(\sigma)$, and its gain is $q(v_i(\sigma)-u_i)$. In the same way the gain of a deviation of $(i,-)$ is $q(u_i-v_i(\sigma))$. The largest gain over all deviations of the eight testers, attained with $q=1$, is therefore $\max_i|v_i(\sigma)-u_i|$. Two or more signals require deviations of at least two testers and play no role. The enforcer receives $0$ at every outcome, so none of its deviations is profitable.
+\end{proof}
+
+In the monitor the payoffs of the two members of a pair add up to one, so the two inequalities $v_i\le u_i+\eta$ and $v_i\ge u_i-\eta$ come from the two members. We call $\sigma$ \emph{exact} if $v_i(\sigma)=u_i$ for all $i$.
+
+\subsection{Duration}\label{sec:duration}
+
+After a signal at date $1$ the enforcer acts at dates $2,3,\dots$. Let $N\in\{0,1,2,\dots\}\cup\{\infty\}$ be the number of draws $U$ or $D$ observed before the game ends, with $N=\infty$ under Never, and let $\Tend$ be the date at which the game ends. A stop after a word of length $t$ happens at date $t+2$, and a draw $K$ that follows a word of length $t$ happens at date $t+2$; hence
+\[
+ \Tend=N+2\quad\text{on }\{N<\infty\},\qquad \Tend=\infty\ \text{under Never}.
+\]
+For $\eta\in(0,1)$ let $\Sigma_\eta$ be the set of policies that satisfy \eqref{eq:caps}, and define the least worst-mode expected duration and the least sure deadline,
+\begin{align*}
+ D(\eta)&=\inf_{\sigma\in\Sigma_\eta}\ \max_{i\in\mathcal I}\E^\sigma_i\Tend,\\
+ H(\eta)&=\min\bigl\{H\in\N:\ \exists\,\sigma\in\Sigma_\eta\ \text{with}\ \Prob^\sigma_i(\Tend\le H)=1\ \text{for all } i\in\mathcal I\bigr\}.
+\end{align*}
+Both concern play after a unilateral signal; on the prescribed path the game ends at date $1$.
+
+\subsection{The result}\label{sec:result}
+
+Let $\tau$ be the first time at which the fair simple random walk started at $0$ reaches $+1$, and
+\[
+ q_t=\Prob(\tau>t)=2^{-t}\binom{t}{\lfloor t/2\rfloor}\qquad(t\ge0)
+\]
+(Lemma~\ref{lem:walk}). In mode $F$ the score of the draws is such a walk. Natural logarithms are used throughout, and
+\[
+ L=\log(1/\eta),\qquad \alpha=\log(5/3),\qquad \gamma=\log(4/3),\qquad K=2\sqrt{\frac{2}{\pi\alpha}}=2.2327\ldots .
+\]
+A word $h$ is a \emph{first-passage word} if $S(h)=1$ and $S(h')\le0$ for every proper prefix $h'$ of $h$; let $\cA$ be the set of these words. The \emph{first-hit policy} $\sigma^*$ stops after every first-passage word and continues otherwise; thus $\pi_{\sigma^*}(h)=1$ for $h\in\cA$ and $\pi_{\sigma^*}(h)=0$ otherwise.
+
+\begin{mainthm}\label{thm:main}
+\leavevmode
+\begin{enumerate}[label=\textup{(\alph*)},itemsep=2pt,topsep=3pt]
+\item \textup{(Existence.)} The first-hit policy is exact. Under it the game ends with probability one after every unilateral signal, and $\E^{\sigma^*}_i\Tend\le6$ for $i\in\{P,M,G\}$. Hence the profile in which every tester plays Plain and the enforcer uses $\sigma^*$ is a Nash equilibrium.
+\item \textup{(Uniqueness.)} Every policy $\sigma$ with $v_i(\sigma)=u_i$ for $i\in\{P,M,G\}$ satisfies $\pi_\sigma=\pi_{\sigma^*}$; in every mode it induces the same law of the final word and the mark as $\sigma^*$. In particular every exact policy does.
+\item \textup{(Infinite expected duration.)} For every exact policy $\sigma$, in mode $F$ the game ends with probability one, and $\Tend=\tau_F+2$ almost surely, where $\tau_F$ is the first time at which the score of the draws reaches $+1$, a random variable with the law of $\tau$. Hence $\Prob^\sigma_F(\Tend>t+2)=q_t\ge\sqrt{2/(\pi(t+2))}$ for $t\ge1$, and $\E^\sigma_F\Tend=\infty$.
+\item \textup{(Expected duration under slack.)} For every $\eta\in(0,1)$,
+\[
+ D(\eta)\ \ge\ 2+\sum_{t\ge0}\bigl(q_t-9\eta e^{\alpha t}\bigr)^+,
+\]
+for $\eta\le e^{-5}$ this gives $D(\eta)\ge K\sqrt{L-3\log L}-22.5\,L^{-3}$; for every $\eta\le e^{-61}$,
+\[
+ D(\eta)\ \le\ K\sqrt{L}+2.86\sqrt{\log L}+3.2 ;
+\]
+hence, as $\eta\downarrow0$,
+\[
+ D(\eta)=K\sqrt{L}+O\bigl(\sqrt{\log L}\bigr).
+\]
+\item \textup{(Sure deadline under slack.)} For every $\eta\in(0,1)$,
+\[
+ 2+\frac{L-\log12}{\gamma}\ \le\ H(\eta)\ \le\ \Bigl\lceil\frac{L}{\gamma}\Bigr\rceil+2 .
+\]
+Hence $L/\gamma-6.64<H(\eta)\le L/\gamma+3$, and $H(\eta)=L/\gamma+O(1)$.
+\end{enumerate}
+\end{mainthm}
+
+By Proposition~\ref{prop:nash} and parts (b) and (c), every Nash equilibrium in which all testers play Plain answers a signal of pair $F$ with a punishment of infinite expected duration, although that punishment ends with probability one. The lower bounds in (d) and (e) hold for every policy in $\Sigma_\eta$, with any memory and randomization. The upper bounds are attained by explicit policies (Sections~\ref{sec:dupper} and~\ref{sec:deadline}): the policy for (e) is valid for every $\eta\in(0,1)$, and the policy for the upper bound in (d) meets \eqref{eq:caps} for every $\eta\le e^{-1}$, while the explicit bound on its expected duration is proved for $\eta\le e^{-61}$. In (d), for $\eta\le e^{-5}$, the lower bound exceeds $K\sqrt L-3K\log L/\sqrt L-22.5L^{-3}$, so the error term $O(\sqrt{\log L})$ comes from the upper bound only.
+
+\begin{remark}[Where the constants come from]\label{rem:constants}
+The number $3/5=\sqrt{p_P(U)p_M(U)}+\sqrt{p_P(D)p_M(D)}$ is the Hellinger affinity of the live draw probabilities of modes $P$ and $M$, and it is also the ratio $p_G(x)/p_F(x)$ for $x\in\{U,D\}$. The lower bound in (d) pays for stops at the wrong level with mode-$G$ probability, of which there is a budget $9\eta$, and these stops cost $(5/3)^t$ times as much in mode $F$ after $t$ draws; the upper bound pays the likelihood ratio $(3/5)^t2^{|S|}$, and $2^{|S|}=e^{O(\sqrt t)}$ on typical paths of mode $F$. Hence $\alpha=\log(5/3)$. The number $3/4$ is the probability that a draw in mode $P$ or $M$ is not $K$; the lower bound in (e) uses paths of mode $M$ that survive $t$ draws, and the upper bound the survival of modes $P$ and $M$ at the deadline. Hence $\gamma=\log(4/3)$.
+\end{remark}
+
+\section{A stopped Hellinger identity and first passages}\label{sec:tools}
+
+\subsection{The identity}
+
+\begin{lemma}[Likelihood relations]\label{lem:ratios}
+For every word $h$ with $t=|h|$ and $S=S(h)$,
+\[
+ p_P(h)=\Bigl(\tfrac35\Bigr)^t2^{S}p_F(h),\qquad p_M(h)=\Bigl(\tfrac35\Bigr)^t2^{-S}p_F(h),\qquad p_G(h)=\Bigl(\tfrac35\Bigr)^tp_F(h)=\sqrt{p_P(h)p_M(h)} .
+\]
+Consequently, for every policy $\sigma$ and every word $h$,
+\[
+ c_h=\sqrt{a_hb_h},\qquad a_h=2^{S(h)}c_h,\qquad b_h=2^{-S(h)}c_h,\qquad a_h=4^{S(h)}b_h,\qquad f_h=(5/3)^{|h|}c_h .
+\]
+\end{lemma}
+
+\begin{proof}
+From Table~\ref{tab:kernel}, $p_P(U)/p_F(U)=6/5=\tfrac35\cdot2$, $p_P(D)/p_F(D)=3/10=\tfrac35\cdot\tfrac12$, $p_M(U)/p_F(U)=\tfrac35\cdot\tfrac12$, $p_M(D)/p_F(D)=\tfrac35\cdot2$ and $p_G(x)/p_F(x)=\tfrac35$ for $x\in\{U,D\}$. Multiplying over the letters of $h$ gives the first three relations, and $p_G(h)^2=p_P(h)p_M(h)$ follows. The relations for the stopped masses follow from \eqref{eq:mass}, since all four masses carry the same factor $\pi_\sigma(h)$.
+\end{proof}
+
+Since $c_h=\sqrt{a_hb_h}$ for every word, $v_G=\sum_h\sqrt{a_hb_h}$ is the Hellinger affinity of the two families of stopped masses $(a_h)_h$ and $(b_h)_h$, that is, of the laws of the voluntary stops in modes $P$ and $M$ (these laws have total masses $v_P$ and $v_M$; the outcomes $K$ and Never are not included).
+
+\begin{lemma}[Stopped Hellinger identity]\label{lem:identity}
+For every policy $\sigma$ and every $\lambda\ge0$,
+\begin{equation}\label{eq:lambda}
+ \sum_{h\in\cW}\bigl(\sqrt{a_h}-\lambda\sqrt{b_h}\bigr)^2=v_P+\lambda^2v_M-2\lambda v_G .
+\end{equation}
+For $\lambda=2$, with $g(S)=2^S+4\cdot2^{-S}-4$,
+\begin{equation}\label{eq:square}
+ \Delta(\sigma):=v_P+4v_M-4v_G=\sum_{h\in\cW}c_h\,g\bigl(S(h)\bigr)=\sum_{h\in\cW}b_h\bigl(2^{S(h)}-2\bigr)^2 .
+\end{equation}
+Moreover $g(1)=0$, $g(S)\ge1$ for every integer $S\ne1$, and $(2^S-2)^2\ge1$ for every integer $S\le0$.
+\end{lemma}
+
+\begin{proof}
+Each of the series $\sum_ha_h=v_P$, $\sum_hb_h=v_M$ and $\sum_h\sqrt{a_hb_h}=\sum_hc_h=v_G$ has nonnegative terms and sum at most one, so expanding the square and summing term by term gives \eqref{eq:lambda}. For $\lambda=2$, Lemma~\ref{lem:ratios} gives $a_h+4b_h-4c_h=c_h(2^S+4\cdot2^{-S}-4)=b_h(4^S+4-4\cdot2^S)=b_h(2^S-2)^2$ with $S=S(h)$. The function $g$ is convex on the real line, $g(1)=0$ and $g(0)=g(2)=1$. For an integer $S\ge2$, convexity gives $g(S)\ge g(2)+(S-2)(g(2)-g(1))\ge1$, and for an integer $S\le0$ it gives $g(S)\ge g(0)+(-S)(g(0)-g(1))\ge1$. For $S\le0$ we have $2^S\le1$, so $(2^S-2)^2\ge1$.
+\end{proof}
+
+Nothing in the lemma restricts the policy: it may use the whole word, the date and its private tape. At the targets, $\Delta=\frac23+\frac46-\frac43=0$.
+
+\subsection{First passages}
+
+\begin{lemma}[First passage with killing]\label{lem:root}
+Let $a>0$ and $b\ge0$ with $a+b\le1$, and consider the walk on the integers started at $0$ that at each step moves up by one with probability $a$, down by one with probability $b$, and is killed with probability $1-a-b$, independently. The probability $w$ that it ever reaches $+1$ is the least nonnegative root of $w=a+bw^2$. From any level $s$, the probability of ever reaching $s+1$ is also $w$.
+\end{lemma}
+
+\begin{proof}
+The steps do not depend on the level, so the probability of ever reaching $s+1$ from $s$ is $w$ for every $s$, and the probability $w_n$ of reaching $s+1$ from $s$ within $n$ steps does not depend on $s$ either. Condition on the first step. If it is up, the walk is at $+1$. If it is down, the walk must first reach $0$ from $-1$ and then $+1$ from $0$; by the strong Markov property at the first visit to $0$, the probability of doing both is $w\cdot w$. Hence $w=a+bw^2$. In the same way, reaching $+1$ within $n+1$ steps after a first step down requires reaching $0$ within $n$ further steps and then $+1$ within $n$ further steps, so $w_{n+1}\le a+bw_n^2$. Let $r\ge0$ be a root of $r=a+br^2$. Then $w_0=0\le r$, and if $w_n\le r$ then $w_{n+1}\le a+br^2=r$. Since $w_n$ increases to $w$, $w\le r$. So $w$ is a nonnegative root and is at most every nonnegative root.
+\end{proof}
+
+For the four modes the equation $w=p_i(U)+p_i(D)w^2$ reads
+\[
+ (w-1)^2=0,\qquad (3w-2)(w-6)=0,\qquad (6w-1)(2w-3)=0,\qquad (3w-1)(w-3)=0
+\]
+for $i=F,P,M,G$ (after multiplication by $2$, $20$, $20$ and $10$). The least nonnegative roots are $1,\frac23,\frac16,\frac13$, that is, $u_F,u_P,u_M,u_G$. The walk of mode $M$ conditioned on having no $K$ moves up with probability $\frac{3/20}{3/4}=\frac15$ and down with probability $\frac45$; for it the equation $w=\frac15+\frac45w^2$ is $(4w-1)(w-1)=0$, with least root $\frac14$. In mode $M$ the probability of ever going down by one level before $K$ equals, by exchanging $U$ and $D$, the probability of going up by one level in mode $P$, namely $\frac23$.
+
+\begin{lemma}[The fair walk]\label{lem:walk}
+Let $S_n$ be the fair simple random walk started at $S_0=0$, $\tau=\min\{n:S_n=1\}$ and $q_t=\Prob(\tau>t)$.
+\begin{enumerate}[label=\textup{(\roman*)},itemsep=1pt,topsep=3pt]
+\item $q_t=2^{-t}\binom{t}{\lfloor t/2\rfloor}$ for $t\ge0$.
+\item $\sqrt{2/(\pi(t+2))}\le q_t\le\sqrt{2/(\pi t)}$ for $t\ge1$. Hence $\Prob(\tau<\infty)=1$ and $\E\tau=\sum_{t\ge0}q_t=\infty$.
+\item For $n\ge1$, $2\sqrt{2n/\pi}-1.77\le\E\min(\tau,n)=\sum_{t=0}^{n-1}q_t\le2\sqrt{2n/\pi}+1$.
+\item For $n\ge1$ and $x>0$, $\Prob(|S_n|>x)\le2e^{-x^2/(2n)}$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(i) For $t=0$ both sides are $1$. Let $t\ge1$ and $M_t=\max_{s\le t}S_s$. Reflecting the part of a path after its first visit to $1$ about the level $1$ maps the paths with $M_t\ge1$ and $S_t\le0$ one to one onto the paths with $S_t\ge2$ (every such path has $M_t\ge1$). Hence $\Prob(M_t\ge1)=\Prob(S_t\ge1)+\Prob(S_t\ge2)$ and, by the symmetry of $S_t$,
+\[
+ q_t=\Prob(M_t\le0)=\Prob(S_t\le0)-\Prob(S_t\ge2)=\Prob(S_t\le0)-\Prob(S_t\le-2)=\Prob(S_t\in\{0,-1\}).
+\]
+By parity only one of these two values is possible, and its probability is $2^{-t}\binom{t}{\lfloor t/2\rfloor}$.
+
+(ii) Put $c_m=\binom{2m}{m}4^{-m}$, so that $c_{m+1}=c_m\frac{2m+1}{2m+2}$. By (i), $q_{2m}=c_m$, and $q_{2m+1}=\binom{2m+1}{m}2^{-2m-1}=c_m\frac{2m+1}{2m+2}=c_{m+1}$. The ratios
+\[
+ \frac{(m+1)c_{m+1}^2}{mc_m^2}=\frac{(2m+1)^2}{4m(m+1)}>1,\qquad
+ \frac{(m+\frac32)c_{m+1}^2}{(m+\frac12)c_m^2}=\frac{(2m+1)(2m+3)}{(2m+2)^2}<1
+\]
+show that $mc_m^2$ increases and $(m+\frac12)c_m^2$ decreases; both tend to $1/\pi$ by Stirling's formula. Hence $1/\sqrt{\pi(m+\frac12)}\le c_m\le1/\sqrt{\pi m}$ for $m\ge1$. For $t=2m\ge2$ this gives $\sqrt{2/(\pi(t+1))}\le q_t\le\sqrt{2/(\pi t)}$, and for $t=2m+1$ it gives $\sqrt{2/(\pi(t+2))}\le q_t=c_{m+1}\le1/\sqrt{\pi(m+1)}\le\sqrt{2/(\pi t)}$. So $q_t\to0$, which gives $\Prob(\tau<\infty)=1$, and $\sum_tq_t=\infty$, which gives $\E\tau=\infty$.
+
+(iii) $\E\min(\tau,n)=\sum_{t=0}^{n-1}\Prob(\tau>t)$. By (ii) and comparison with integrals,
+\[
+ \sum_{t=0}^{n-1}q_t\le1+\sqrt{\tfrac2\pi}\sum_{t=1}^{n-1}t^{-1/2}\le1+\sqrt{\tfrac2\pi}\,2\sqrt{n-1}\le1+2\sqrt{2n/\pi},
+\]
+\begin{align*}
+ \sum_{t=0}^{n-1}q_t&\ge1+\sqrt{\tfrac2\pi}\sum_{t=1}^{n-1}(t+2)^{-1/2}\ge1+\sqrt{\tfrac2\pi}\int_1^{n}\frac{dx}{\sqrt{x+2}}\\
+ &=1+2\sqrt{\tfrac2\pi}\bigl(\sqrt{n+2}-\sqrt3\bigr)\ge2\sqrt{2n/\pi}+1-2\sqrt{6/\pi},
+\end{align*}
+and $2\sqrt{6/\pi}<2.77$.
+
+(iv) For $\theta>0$, $\E e^{\theta S_n}=(\cosh\theta)^n\le e^{n\theta^2/2}$, so $\Prob(S_n>x)\le e^{-\theta x+n\theta^2/2}$; the choice $\theta=x/n$ gives $e^{-x^2/(2n)}$, and the same bound holds for $\Prob(S_n<-x)$ by symmetry.
+\end{proof}
+
+\section{Exact punishment}\label{sec:exact}
+
+\subsection{Existence: proof of Theorem~\ref{thm:main}(a)}
+
+Under $\sigma^*$ in mode $i$ the mark is $V$ exactly when the score of the draws reaches $+1$ before the first $K$. The score is the walk of Lemma~\ref{lem:root} with $a=p_i(U)$, $b=p_i(D)$, killed at $K$. By that lemma and the factorizations after it, $v_i(\sigma^*)$ is the least nonnegative root of $w=p_i(U)+p_i(D)w^2$, which is $u_i$. So $\sigma^*$ is exact.
+
+In modes $P,M,G$ every draw is $K$ with probability $k_i\ge\frac14$, so the number of draws before the game ends is at most a geometric variable with mean $1/k_i\le4$; hence the game ends with probability one and $\E^{\sigma^*}_i\Tend\le2+4=6$. In mode $F$ the score is the fair walk, which reaches $+1$ with probability one (Lemma~\ref{lem:walk}(ii)), and the game ends then. All-Plain and multiple signals end the game at date $1$. By Proposition~\ref{prop:nash} with $\eta=0$ the profile is a Nash equilibrium. \qed
+
+\subsection{Only stops at score one}
+
+\begin{lemma}\label{lem:support}
+Let $\sigma$ be a policy with $v_i(\sigma)=u_i$ for $i\in\{P,M,G\}$. Then $\pi_\sigma(h)=0$ for every word $h$ with $S(h)\ne1$. If moreover $v_F(\sigma)=1$, then in mode $F$ the enforcer stops with probability one, and $N\ge\tau$ with probability one, where $\tau$ is the first time at which the score of the draws $X_1,X_2,\dots$ of the canonical construction reaches $+1$.
+\end{lemma}
+
+\begin{proof}
+At the targets $\Delta(\sigma)=0$, so by \eqref{eq:square} $\sum_hc_hg(S(h))=0$. Every term is nonnegative, and $g(S)\ge1$ for $S\ne1$, so $c_h=0$ whenever $S(h)\ne1$; since $c_h=\pi_\sigma(h)p_G(h)$ with $p_G(h)>0$, $\pi_\sigma(h)=0$ for these words. In mode $F$ there is no $K$, so $v_F=1$ means that the enforcer stops with probability one. It stops only after words with $S(h)=1$; on the event that it stops after such a word $h$, the first $|h|$ draws form $h$, so the score reaches $+1$ by draw $|h|=N$, that is, $\tau\le N$.
+\end{proof}
+
+\subsection{Uniqueness: proof of Theorem~\ref{thm:main}(b)}
+
+Let $\sigma$ satisfy $v_i(\sigma)=u_i$ for $i\in\{P,M,G\}$ and write $\pi=\pi_\sigma$. By Lemma~\ref{lem:support}, $\pi(h)=0$ when $S(h)\ne1$.
+
+Every word $h$ with $S(h)=1$ has exactly one prefix in $\cA$, namely its prefix up to the first time its score equals $1$; write it $\bar h$. Let $z\in\cA$. The proper prefixes of $z$ have score at most $0$, so the tape events ``stop after $h'$'' for the proper prefixes $h'$ of $z$, which are disjoint, all have probability $\pi(h')=0$. Hence the policy continues after every proper prefix of $z$ with tape probability one, and
+\[
+ \kappa(z):=Q\{\omega:\ s(\omega,h')=0\ \text{for every prefix } h' \text{ of } z,\ \text{including } z\}=1-\pi(z).
+\]
+Now compute $v_M$ in the canonical construction for mode $M$. A voluntary stop happens only after a word $h$ with $S(h)=1$; either $h=\bar h$, or $h$ extends $z=\bar h$ by a nonempty word $e$ with $S(e)=0$. In the second case three things happen: the first $|z|$ draws form $z$ (probability $p_M(z)$); the tape continues after every prefix of $z$ including $z$ (probability $\kappa(z)$); and the draws after $z$ bring the score from $1$ back to $1$, at a positive time, before any $K$. These three events depend on disjoint sets of independent variables. The third has probability
+\[
+ R=p_M(U)\cdot\tfrac23+p_M(D)\cdot\tfrac16=\tfrac3{20}\cdot\tfrac23+\tfrac35\cdot\tfrac16=\tfrac15,
+\]
+by conditioning on the first draw after $z$ and using Lemma~\ref{lem:root} with the remarks after it (after an up step the walk must go down one level, after a down step it must go up one level). Hence
+\[
+ v_M\le\sum_{z\in\cA}p_M(z)\bigl(\pi(z)+\kappa(z)R\bigr)=\sum_{z\in\cA}p_M(z)\Bigl(1-\tfrac45\kappa(z)\Bigr)=\tfrac16-\tfrac45\sum_{z\in\cA}p_M(z)\kappa(z),
+\]
+because $\sum_{z\in\cA}p_M(z)$ is the probability in mode $M$ that the score reaches $+1$ before $K$, which is $\frac16$ by Lemma~\ref{lem:root}. Since $v_M=\frac16$ and $p_M(z)>0$, $\kappa(z)=0$, that is, $\pi(z)=1$, for every $z\in\cA$.
+
+It remains to see that $\pi(h)=0$ for $h\notin\cA$. If $S(h)\ne1$ this is Lemma~\ref{lem:support}. If $S(h)=1$ and $h\notin\cA$, then $h$ strictly extends $\bar h$, and stopping after $h$ requires continuing after $\bar h$, which has tape probability $\kappa(\bar h)=0$. So $\pi_\sigma=\pi_{\sigma^*}$.
+
+In mode $i$ the probability of stopping after $h$ is $\pi_\sigma(h)p_i(h)$, and the probability that the game ends with $K$ right after the word $h$ is $\bigl(1-\sum_{h'}\pi_\sigma(h')\bigr)p_i(h)k_i$, the sum running over the prefixes $h'$ of $h$ including $h$. Both are determined by $\pi_\sigma$, so the laws of the final word and of the mark under $\sigma$ and $\sigma^*$ coincide in every mode. \qed
+
+\medskip
+The proof of (b) uses only the targets of modes $P$, $M$ and $G$; the target $v_F=1$ then holds automatically, by part (a).
+
+\subsection{Infinite expected duration: proof of Theorem~\ref{thm:main}(c)}
+
+Let $\sigma$ be exact. By Lemma~\ref{lem:support}, in mode $F$ the enforcer stops with probability one and $N\ge\tau$, where $\tau=\tau_F$ is the first time at which the score of the draws reaches $+1$ and has the law of the first passage of the fair walk. Hence $\Prob^\sigma_F(N>t)\ge q_t$ and $\E^\sigma_F\Tend=2+\E^\sigma_FN\ge2+\E\tau=\infty$ by Lemma~\ref{lem:walk}(ii). By part (b), $\sigma$ stops exactly after the first-passage word, so in fact $N=\tau$, $\Tend=\tau+2$ and $\Prob^\sigma_F(\Tend>t+2)=q_t$; the bound $q_t\ge\sqrt{2/(\pi(t+2))}$ is Lemma~\ref{lem:walk}(ii). The infinite mean does not depend on part (b): the inequality $N\ge\tau$ suffices. \qed
+
+\subsection{Finite memory}
+
+A \emph{finite-memory policy} has a finite set $\mathcal M$ of memory states, an initial law $\lambda$ on $\mathcal M$, a stopping probability $\beta(m)\in[0,1]$ for each $m\in\mathcal M$, and for each $x\in\{U,D\}$ a transition law $\mu_x(m,\cdot)$ on $\mathcal M$; at each date in the monitor the enforcer in state $m$ stops with probability $\beta(m)$, and otherwise continues, observes the draw $x$ and moves to a state drawn from $\mu_x(m,\cdot)$. The rule does not depend on the date. Such a rule is a policy in the sense of Definition~\ref{def:policy}, with a tape that carries the required randomizations.
+
+\begin{corollary}[Finite memory]\label{cor:memory}
+If a finite-memory policy stops with probability one in mode $F$, then $\E_F\Tend<\infty$. Hence no finite-memory policy is exact.
+\end{corollary}
+
+\begin{proof}
+In mode $F$ the draws are independent fair symbols, so the memory state of a finite-memory policy, up to the stop, is a Markov chain on $\mathcal M$ with an absorbing extra state ``stopped''. Let $\mathcal R$ be the set of states that the chain visits with positive probability before stopping. If from some $r\in\mathcal R$ the chain stopped with probability less than one, then by the Markov property it would fail to stop with positive probability from the start. So from every $r\in\mathcal R$ it stops with probability one, hence within some number $n_r$ of steps with some probability $\varepsilon_r>0$. With $n=\max_rn_r$ and $\varepsilon=\min_r\varepsilon_r$, which exist because $\mathcal R$ is finite, the probability of not having stopped after $kn$ steps is at most $(1-\varepsilon)^k$. So the number of steps has a geometric tail and a finite mean, and so has $\Tend$. An exact policy stops with probability one in mode $F$ and has $\E_F\Tend=\infty$ by part (c), so it is not a finite-memory policy.
+\end{proof}
+
+That exact probability targets can require infinite memory is known for stochastic games with several objectives (\hyperlink{cite.chen2013}{Chen et~al.}, \hyperlink{cite.chen2013}{2013}, Theorem~2 of the technical-report version) and for multiple-environment processes (\hyperlink{cite.rs2014}{Raskin and Sankur}, \hyperlink{cite.rs2014}{2014}, Lemma~4 of the arXiv version). Here it is a consequence of the infinite mean.
+
+\section{Small relaxations}\label{sec:relaxed}
+
+Throughout this section $\eta\in(0,1)$, $L=\log(1/\eta)$, $\alpha=\log(5/3)$, $\gamma=\log(4/3)$ and $K=2\sqrt{2/(\pi\alpha)}$.
+
+\subsection{Two lemmas}
+
+\begin{lemma}[Stops at the wrong level]\label{lem:offscore}
+Let $\sigma\in\Sigma_\eta$. Then $\Delta(\sigma)\le9\eta$, $\sum_{h:\,S(h)\ne1}c_h\le9\eta$, and for every $t\ge0$
+\[
+ \Prob^\sigma_F\bigl(\text{the enforcer stops after a word } h \text{ with } |h|\le t \text{ and } S(h)\ne1\bigr)\le9\eta\,e^{\alpha t}.
+\]
+\end{lemma}
+
+\begin{proof}
+Since $u_P+4u_M-4u_G=0$, $\Delta(\sigma)=(v_P-u_P)+4(v_M-u_M)-4(v_G-u_G)\le\eta+4\eta+4\eta$. By \eqref{eq:square} and $g(S)\ge1$ for $S\ne1$, $\sum_{S(h)\ne1}c_h\le\sum_hc_hg(S(h))=\Delta(\sigma)$. By Lemma~\ref{lem:ratios}, $f_h=(5/3)^{|h|}c_h\le e^{\alpha t}c_h$ for $|h|\le t$, and the probability in question is the sum of these $f_h$.
+\end{proof}
+
+\begin{lemma}[Comparison with the first-hit policy]\label{lem:compare}
+Let $\sigma$ be a policy that, unless it has stopped earlier, stops after every first-passage word. Then $v_F(\sigma)=1$, and for every mode $i$
+\[
+ u_i\le v_i(\sigma)\le u_i+\Prob^\sigma_i\bigl(\text{the enforcer stops after a word that is not in }\cA\bigr).
+\]
+\end{lemma}
+
+\begin{proof}
+Use the canonical construction for $\sigma$ and for $\sigma^*$ with the same draws. If $\sigma^*$ ends with $V$, the score reaches $+1$ before any $K$, at a first-passage word $z$; then $\sigma$ has stopped after $z$ or after a prefix of $z$, before any $K$, so $\sigma$ also ends with $V$. If $\sigma$ ends with $V$ after a first-passage word, the score reached $+1$ before any $K$, so $\sigma^*$ ends with $V$ as well. Hence the event that $\sigma$ ends with $V$ is the event that $\sigma^*$ does, together with a part of the event that $\sigma$ stops after a word not in $\cA$. Taking probabilities and using $v_i(\sigma^*)=u_i$ gives the inequalities. In mode $F$ the score reaches $+1$ with probability one and there is no $K$, so $\sigma$ stops with probability one and $v_F(\sigma)=1$.
+\end{proof}
+
+\subsection{The lower bound for the expected duration}\label{sec:dlower}
+
+Let $\sigma\in\Sigma_\eta$ and use the canonical construction in mode $F$; let $\tau$ be the first time at which the score of all draws $X_1,X_2,\dots$ reaches $+1$, so that $\Prob(\tau>t)=q_t$. If the enforcer stops after a word $h$ with $|h|\le t$ and $S(h)=1$, then $\tau\le|h|\le t$. Therefore $\{N\le t\}$ is contained in the union of $\{\tau\le t\}$ and the event of Lemma~\ref{lem:offscore}, and
+\[
+ \Prob^\sigma_F(N>t)\ge\bigl(q_t-9\eta e^{\alpha t}\bigr)^+ .
+\]
+Summing over $t\ge0$ gives $\E^\sigma_F\Tend=2+\sum_{t\ge0}\Prob^\sigma_F(N>t)\ge2+\sum_{t\ge0}(q_t-9\eta e^{\alpha t})^+$. The maximum over the modes is at least the value for $F$, and taking the infimum over $\sigma\in\Sigma_\eta$ proves the first inequality of Theorem~\ref{thm:main}(d).
+
+Now let $\eta\le e^{-5}$, so $L\ge5$ and $L-3\log L>0$, and let $T=\lfloor(L-3\log L)/\alpha\rfloor\ge0$. Keeping only the terms $t\le T$,
+\[
+ \sum_{t=0}^{T}9\eta e^{\alpha t}\le9\eta\,e^{\alpha T}\frac{e^\alpha}{e^\alpha-1}=22.5\,\eta\,e^{\alpha T}\le22.5\,e^{-L}e^{L-3\log L}=22.5\,L^{-3},
+\]
+and, by Lemma~\ref{lem:walk}(iii) and $\alpha(T+1)\ge L-3\log L$,
+\[
+ \sum_{t=0}^{T}q_t\ge2\sqrt{\frac{2(T+1)}{\pi}}-1.77=K\sqrt{\alpha(T+1)}-1.77\ge K\sqrt{L-3\log L}-1.77 .
+\]
+Hence $D(\eta)\ge2-1.77+K\sqrt{L-3\log L}-22.5L^{-3}\ge K\sqrt{L-3\log L}-22.5L^{-3}$. Since $\sqrt L-\sqrt{L-x}\le x/\sqrt L$ for $0\le x\le L$, this is at least $K\sqrt L-3K\log L/\sqrt L-22.5L^{-3}$.
+
+\subsection{A policy for the upper bound}\label{sec:dupper}
+
+Let $\eta\le e^{-1}$, so $L\ge1$, and put
+\[
+ t_1=\Bigl\lceil\frac{L}{\alpha}+5\sqrt{L\log L}\,\Bigr\rceil,\qquad h=\Bigl\lceil\frac{L+\log2}{\gamma}\Bigr\rceil .
+\]
+The policy $\sigma_\eta$ is deterministic. It stops after the first prefix $w$ of the sequence of draws that satisfies one of the following: (i) $w\in\cA$; (ii) $|w|=t_1<h$ and $(3/5)^{t_1}2^{|S(w)|}\le\eta/2$; (iii) $|w|=h$. Thus it follows the first-hit policy, stops at the checkpoint $t_1$ if the likelihood of the word in every mode other than $F$ is small, and stops at date $h+2$ at the latest.
+
+\begin{lemma}\label{lem:policy}
+For every $\eta\in(0,e^{-1}]$ the policy $\sigma_\eta$ satisfies \eqref{eq:caps}, with $v_F=1$ and $u_i\le v_i\le u_i+\eta$ for $i\in\{P,M,G\}$; it ends the game by date $h+2$ in every mode, and $\E^{\sigma_\eta}_i\Tend\le6$ for $i\in\{P,M,G\}$. The checkpoint precedes the final stop, $t_1<h$, for every $\eta\le e^{-50}$.
+\end{lemma}
+
+\begin{proof}
+The policy stops after every first-passage word unless it has stopped before, so Lemma~\ref{lem:compare} applies, and the words not in $\cA$ after which it stops are those of rules (ii) and (iii). For a word $w$ of rule (ii), Lemma~\ref{lem:ratios} gives $p_i(w)\le(3/5)^{t_1}2^{|S(w)|}p_F(w)\le\frac\eta2p_F(w)$ for $i\in\{P,M,G\}$; summing over the words of length $t_1$, the probability of a stop by rule (ii) is at most $\eta/2$. A stop by rule (iii) requires $h$ draws without $K$, which has probability $(1-k_i)^h\le(3/4)^h\le e^{-L-\log2}=\eta/2$. So $u_i\le v_i\le u_i+\eta$. The game ends by date $h+2$ because the enforcer stops after $h$ draws at the latest. In modes $P,M,G$ the number of draws is at most a geometric variable with mean $1/k_i\le4$, so $\E_i\Tend\le6$.
+
+For $t_1<h$ it suffices that $L/\alpha+5\sqrt{L\log L}+1\le(L+\log2)/\gamma$. Since $1/\gamma-1/\alpha>1.518$ and $\log2/\gamma>2.4$, it suffices that $\varphi(L)=1.518L-5\sqrt{L\log L}\ge0$. We have $\varphi(50)>75.9-69.94>0$, and $\varphi'(L)=1.518-\frac52\psi(L)$ with $\psi(L)=(\log L+1)/\sqrt{L\log L}$; writing $u=\log L$, $\log\psi^2=2\log(u+1)-u-\log u$ has derivative $\frac2{u+1}-1-\frac1u<0$, so $\psi$ decreases, and $\frac52\psi(50)<0.88$. Hence $\varphi$ increases on $[50,\infty)$ and is positive there.
+\end{proof}
+
+\paragraph{The expected duration of $\sigma_\eta$ in mode $F$.} Let $L\ge50$, so $t_1<h$, and put $x=(\alpha t_1-L-\log2)/\log2$; since $\alpha t_1\ge L+5\alpha\sqrt{L\log L}$, $x>0$. Rule (ii) applies at the checkpoint exactly when $|S(w)|\log2\le\alpha t_1-L-\log2$, that is, when $|S(w)|\le x$. In mode $F$: if $\tau\le t_1$, then $N=\tau$; if $\tau>t_1$ and $|S_{t_1}|\le x$, then $N=t_1$; otherwise $N\le h$. Hence
+\[
+ N\le\min(\tau,t_1)+h\,\mathbf 1\{|S_{t_1}|>x\},
+\]
+where $S_{t_1}$ is the score of the first $t_1$ draws, and by Lemma~\ref{lem:walk}(iii) and (iv)
+\[
+ \E^{\sigma_\eta}_F\Tend\le2+\E\min(\tau,t_1)+h\,\Prob(|S_{t_1}|>x)\le3+2\sqrt{2t_1/\pi}+2h\,e^{-x^2/(2t_1)} .
+\]
+First, $2\sqrt{2t_1/\pi}=K\sqrt{\alpha t_1}$ and $\alpha t_1\le L(1+y)$ with $y=5\alpha\sqrt{\log L/L}+\alpha/L$, so, by $\sqrt{1+y}\le1+y/2$,
+\[
+ 2\sqrt{2t_1/\pi}\le K\sqrt L+\tfrac52\alpha K\sqrt{\log L}+\tfrac12\alpha KL^{-1/2},\qquad \tfrac52\alpha K<2.86 .
+\]
+Second, $x\ge(5\alpha\sqrt{L\log L}-\log2)/\log2$ and $t_1\le(L/\alpha)(1+y)$, so
+\[
+ \frac{x^2}{2t_1}\ge\frac{25\alpha^3}{2\log^22}\,\log L\cdot\frac{\bigl(1-\log2/(5\alpha\sqrt{L\log L})\bigr)^2}{1+y},\qquad \frac{25\alpha^3}{2\log^22}>3.467 .
+\]
+The last factor increases with $L$ for $L\ge e$: its numerator is the square of $1-\log2/(5\alpha\sqrt{L\log L})$, which is positive and increasing for $L\ge e$, and $y$ decreases because $\log L/L$ and $1/L$ decrease for $L>e$. At $L=61$ the last factor exceeds $0.5779$, and $3.467\cdot0.5779>2$; so for every $L\ge61$ the exponent $x^2/(2t_1)$ is at least $2\log L$ and $e^{-x^2/(2t_1)}\le L^{-2}$. Since $h\le(L+\log2)/\gamma+1\le L/\gamma+4$, this gives $2he^{-x^2/(2t_1)}\le2(L/\gamma+4)L^{-2}$. The remainder
+\[
+ \tfrac12\alpha KL^{-1/2}+2(L/\gamma+4)L^{-2}=\tfrac12\alpha KL^{-1/2}+\frac{2}{\gamma L}+\frac{8}{L^{2}}
+\]
+decreases in $L$ and is below $0.19$ at $L=61$. Collecting the three estimates,
+\[
+ \E^{\sigma_\eta}_F\Tend\le K\sqrt L+2.86\sqrt{\log L}+3.19\qquad\text{for every }\eta\le e^{-61}.
+\]
+With Lemma~\ref{lem:policy}, $D(\eta)\le\max\bigl(6,\E^{\sigma_\eta}_F\Tend\bigr)\le K\sqrt L+2.86\sqrt{\log L}+3.2$ for every $\eta\le e^{-61}$, since $K\sqrt{61}>17$. Together with the lower bound of Section~\ref{sec:dlower} this proves $D(\eta)=K\sqrt L+O(\sqrt{\log L})$ and completes the proof of Theorem~\ref{thm:main}(d). \qed
+
+The constant $5$ in $t_1$ is one admissible choice: the argument needs $25\alpha^3/(2\log^22)>1$ only to make $h\,\Prob(|S_{t_1}|>x)$ tend to zero, and any constant $C$ in place of $5$ with $C^2\alpha^3/(2\log^22)>1$ gives $D(\eta)=K\sqrt L+O(\sqrt{\log L})$, with $\tfrac C2\alpha K$ in place of $2.86$ and other thresholds in place of $e^{-50}$ and $e^{-61}$. The caps hold for every choice of the checkpoint (Lemma~\ref{lem:policy}).
+
+\subsection{The sure deadline}\label{sec:deadline}
+
+\paragraph{Upper bound.} Let $h'=\lceil L/\gamma\rceil\ge1$ and let $\sigma^{h'}$ stop after the first prefix $w$ of the draws with $w\in\cA$ or $|w|=h'$. By Lemma~\ref{lem:compare}, $v_F=1$ and $u_i\le v_i\le u_i+(1-k_i)^{h'}\le u_i+(3/4)^{h'}\le u_i+\eta$ for $i\in\{P,M,G\}$, since a stop after a word not in $\cA$ requires $h'$ draws without $K$. So $\sigma^{h'}\in\Sigma_\eta$, and it ends the game by date $h'+2$ in every mode. Hence $H(\eta)\le\lceil L/\gamma\rceil+2$ for every $\eta\in(0,1)$.
+
+\paragraph{Lower bound.} Let $\sigma\in\Sigma_\eta$ end the game by date $H$ with probability one in every mode, and put $h_0=H-2\ge0$ (after a signal the game lasts at least until date $2$). In mode $F$ there is no $K$, so $N\le h_0$ with probability one, that is, $\sum_{|w|\le h_0}\pi_\sigma(w)2^{-|w|}=1$. Every word of length $t\le h_0$ is a prefix of $2^{h_0-t}$ words of length $h_0$, so
+\[
+ 1=\sum_{|w|\le h_0}\pi_\sigma(w)2^{-|w|}=2^{-h_0}\sum_{|z|=h_0}\ \sum_{w\text{ prefix of }z}\pi_\sigma(w).
+\]
+For each $z$ the inner sum is the tape probability of stopping after some prefix of $z$, which is at most one; since the average over the $2^{h_0}$ words $z$ is one, the inner sum equals one for every word $z$ of length $h_0$. So, whatever the first $h_0$ draws are, the enforcer stops after one of their prefixes with tape probability one.
+
+Now take mode $M$ and the event $E$ that none of the first $h_0$ draws is $K$ and that the score of these draws stays at most $0$. On $E$ the enforcer stops after a prefix $w$ of the first $h_0$ draws, with $S(w)\le0$, with tape probability one. Hence $\sum_{w:\,S(w)\le0}b_w\ge\Prob_M(E)$. Given that none of the first $h_0$ draws is $K$, these draws are independent and are $U$ with probability $1/5$; the probability that such a walk never reaches $+1$ is $1-\frac14=\frac34$ (Lemma~\ref{lem:root}), and staying at most $0$ for $h_0$ steps is at least as likely. So $\Prob_M(E)\ge(3/4)^{h_0}\cdot\frac34$. By \eqref{eq:square}, Lemma~\ref{lem:identity} and Lemma~\ref{lem:offscore},
+\[
+ 9\eta\ge\Delta(\sigma)=\sum_wb_w\bigl(2^{S(w)}-2\bigr)^2\ge\sum_{w:\,S(w)\le0}b_w\ge\Bigl(\frac34\Bigr)^{h_0+1}.
+\]
+Taking logarithms, $\log9-L\ge-(h_0+1)\gamma$, so $h_0\ge(L-\log9-\gamma)/\gamma=(L-\log12)/\gamma$ and $H\ge2+(L-\log12)/\gamma$. This proves the lower bound of Theorem~\ref{thm:main}(e). Finally $\log(12)/\gamma<8.638$, so $2+(L-\log12)/\gamma>L/\gamma-6.64$, and $\lceil L/\gamma\rceil+2\le L/\gamma+3$. \qed
+
+\section{The programs}\label{sec:code}
+
+The theorem rests on the written proofs. The programs check the arithmetic of the game: the draw probabilities, the four target probabilities, the stopped Hellinger identity for many policies, and the first-passage formulas, in exact rational arithmetic; one of them also gives a floating-point look at the two asymptotic constants. They are in the folder \texttt{code} of the repository named in Section~\ref{sec:how}, with their saved outputs and the data file \texttt{game.json}, which lists the draw probabilities, the targets and the payoffs.
+
+\begin{itemize}[leftmargin=1.5em,itemsep=3pt]
+\item \texttt{check\_stopped\_likelihood.js} reads \texttt{game.json} and checks, with fractions of BigInt integers, that every row of Table~\ref{tab:kernel} sums to one, that each target $u_i$ is the smaller root of $w=p_i(U)+p_i(D)w^2$ (the double root $1$ for $F$), that the live draw probabilities of $G$ are the geometric means of those of $P$ and $M$, that $u_P+4u_M-4u_G=0$, and that $g(S)$ is $0$ at $S=1$ and at least $1$ at every other integer $S$ in $[-100,100]$. Then, for every $H=0,\dots,72$, it follows in all four modes the policy that stops after the first-passage words and after every word of length $H$ (the policy of Section~\ref{sec:deadline} with $h'=H$), and checks: at each pair of a length and a score at which this policy stops ($2{,}701$ pairs over all $H$), the relations $a=4^Sb$ and $c^2=ab$ of Lemma~\ref{lem:ratios} for the aggregated masses; the identity \eqref{eq:square}; that the probabilities of $V$ and $K$ add up to one; that $0\le v_i-u_i\le(1-k_i)^H$; and that the expected number of draws in mode $F$ is $\sum_{t<H}q_t$.
+\item \texttt{check\_first\_passage.js} checks the same quantities through the Catalan form: the first passage at length $2k+1$ has probability $C_k\,p_i(U)^{k+1}p_i(D)^k$, with $C_k$ the Catalan number; for $k=0,\dots,64$ it checks that the first-passage probabilities of $P$, $G$ and $M$ are in the ratio $4:2:1$, that the partial sums stay below the targets by at most $(p_i(U)+p_i(D))^{2k+1}$, that one minus the partial sum of mode $F$ is $q_{2k+1}$, and the formula for the expected number of draws in mode $F$ ($260$ checks of masses in all).
+\item \texttt{check\_infinite\_time\_independently.py} is written separately, uses only the Python standard library and does not read \texttt{game.json}. In exact arithmetic it checks the likelihood relations of Lemma~\ref{lem:ratios} per draw and the conditional up probability $\frac15$ of mode $M$; the four targets by the quadratic formula, by a dynamic program over $120$ draws and by the Catalan series; the identity \eqref{eq:lambda} with $\lambda=2$ and $\lambda=3$ for $30$ history-dependent randomized stopping rules with rational stop probabilities on all words of length at most $9$, drawn from a fixed-seed generator; the inequalities of Lemma~\ref{lem:identity} for $|S|\le200$; $q_t=2^{-t}\binom{t}{\lfloor t/2\rfloor}$ for $t\le400$ by a dynamic program; and the probability $\frac14$ that the walk with up probability $\frac15$ ever reaches $+1$. In floating point (not a proof) it checks, for four values of $L$, the inequality $(3/4)^h\le\eta/2$ of Lemma~\ref{lem:policy} and the identity $\log9+\log(4/3)=\log12$ used for the lower bound in part (e), computes $K=2.2327172109$ and $1/\gamma=3.4760594968$, and follows the policy $\sigma_\eta$ of Section~\ref{sec:dupper}, with the constant $5$ in $t_1$ as there, for $L=61,100,200,300,1000$, values of $L$ covered by the upper bound of Theorem~\ref{thm:main}(d). The ratio of its expected number of draws in mode $F$ to $K\sqrt L$ is $1.2352$, $1.2024$, $1.1595$, $1.1380$, $1.0872$, the ratio of the lower-bound sum of Section~\ref{sec:dlower} to $K\sqrt L$ is $0.8416$, $0.8857$, $0.9292$, $0.9458$, $0.9758$, and for $L\le300$ the change of each probability of $V$ divided by $\eta$ is at most $0.34$. At each of these $L$ the expected duration, two plus the expected number of draws, is below the upper bound $K\sqrt L+2.86\sqrt{\log L}+3.2$ of Theorem~\ref{thm:main}(d). These computed values agree with the statement of Theorem~\ref{thm:main}(d); they do not prove it.
+\end{itemize}
+
+Every number that two programs have in common agrees. The programs support the targets and part (a) of Theorem~\ref{thm:main}, Lemmas~\ref{lem:ratios} and~\ref{lem:identity} for the policies listed above, the formula of Lemma~\ref{lem:walk}(i) for $t\le400$, and the deviation bound $(1-k_i)^H$ used for the upper bound in part (e). No program supports parts (b) and (c), the lower bounds in parts (d) and (e), which concern all policies, or the upper bound and the asymptotic statement of part (d); these rest on the written proofs.
+
+\section{What is not claimed}\label{sec:limits}
+
+\begin{itemize}[leftmargin=1.5em,itemsep=2pt]
+\item The results concern one game with fixed numbers; nothing is claimed for other games or other draw probabilities.
+\item The upper bound $D(\eta)\le K\sqrt{\log(1/\eta)}+2.86\sqrt{\log\log(1/\eta)}+3.2$ of part (d) is proved only for $\eta\le e^{-61}$; the explicit lower bounds of part (d) hold as stated. The lower and upper bounds differ by $O(\sqrt{\log\log(1/\eta)})$; we do not determine $D(\eta)$ more precisely.
+\item $H(\eta)$ is determined up to an additive constant: the two bounds of part (e) differ by less than $9.7$. We do not determine $H(\eta)$ exactly.
+\item The equilibrium notion is Nash equilibrium. We do not consider subgame perfection or sequential rationality of the enforcer; the enforcer's payoff is constant, so it is indifferent among all its policies.
+\item The game has an exact Nash equilibrium. The results concern the duration of the punishment after a unilateral signal; equilibria in which some tester signals with positive probability are not studied, and the prescribed path ends at date $1$.
+\item Uniqueness in part (b) is uniqueness of the stopped masses $\pi_\sigma$, and hence of the law of play in each mode; an exact policy may differ from the first-hit policy on a set of tapes of probability zero and after words that it reaches with probability zero.
+\item Only the balance of the four probabilities of the mark $V$, exact or within $\eta$, is studied. We do not study weaker requirements on the enforcer, for instance that its mark be acceptable for every mode still compatible with the observations.
+\item Corollary~\ref{cor:memory} excludes enforcers with finitely many memory states and a rule that does not depend on the date; enforcers that use the date have unbounded memory and are not excluded.
+\item The programs check the arithmetic of the game and of finitely many policies; their floating-point part is an illustration, not a certificate.
+\item That exact targets can require infinite memory, the Hellinger affinity of stopped laws and the first-passage facts for the simple random walk are known (Section~\ref{sec:lit}); they are credited there and not claimed.
+\item The results have not yet been peer reviewed.
+\end{itemize}
+
+\section{How this work was carried out}\label{sec:how}
+
+{\sloppy The modeling work in this paper was carried out by the author with the use of two AI systems, Claude Fable~5.2 (Anthropic) and Astra~6.2 (OpenAI), inside his own AI modeling tool, Economic Modeling Studio (``The Studio''), \url{https://github.com/tatashbar/Economic-Modeling-Studio}, under the author's direction and step-by-step guidance. The author chose the problem, directed the work at each stage, decided which results to pursue and set the standards of verification. Under that direction the AI systems were used to derive and check the proofs, to write the programs, to run the computations and to draft the text. The author is responsible for the content and for any errors. The results have not yet been peer reviewed.\par}
+
+\textbf{Status of the claims:} Proposition~\ref{prop:nash}, Theorem~\ref{thm:main} and Corollary~\ref{cor:memory} are proved in the text: the tools in Section~\ref{sec:tools}, parts (a) to (c) and the corollary in Section~\ref{sec:exact}, and parts (d) and (e) in Section~\ref{sec:relaxed}. The proofs contain no computer-assisted step; Stirling's formula is used for the limit in Lemma~\ref{lem:walk}(ii). The asymptotic statement of part (d) has an error term $O(\sqrt{\log\log(1/\eta)})$; its upper bound is proved with explicit constants for $\eta\le e^{-61}$, and the lower bounds of part (d) and both bounds of part (e) hold for the values of $\eta$ stated. The arithmetic of the game and the identity for finitely many policies are also checked in exact rational arithmetic by programs, and a floating-point computation illustrates part (d). Quoted and not proved here: the results of the works discussed in Section~\ref{sec:lit}. There is no conjecture.
+
+\textbf{Limits:} The limits are listed in Section~\ref{sec:limits}. In short: one game; the upper bound for $D(\eta)$ is proved only for $\eta\le e^{-61}$, and $H(\eta)$ is determined up to an additive constant below $9.7$; Nash equilibrium only, with the prescribed path ending at date $1$; uniqueness holds for the law of play; finite memory is excluded only for rules that do not depend on the date; and the programs check the arithmetic of one game and finitely many policies.
+
+{\sloppy\textbf{Programs and saved outputs:} The programs are written in JavaScript (two files, run with Node.js) and Python (one file), and are at \url{https://github.com/tatashbar/exact-punishment-infinite-expected-time}, in the folder \texttt{code}, with the data file \texttt{game.json}. The file \texttt{code/README.md} gives the command of each program, the statements that it supports and the output that it prints. The saved output of each program is in the folder \texttt{code/outputs}. Section~\ref{sec:code} describes what each program checks.\par}
+
+\begin{thebibliography}{99}
+\providecommand{\doi}[1]{doi: \href{https://doi.org/#1}{\nolinkurl{#1}}}
+
+\bibitem{atashbar2026g}
+T. Atashbar.
+\newblock Private memory tradeoffs in quitting games.
+\newblock Part~7 of a series on quitting games, 2026.
+\newblock \url{https://github.com/tatashbar/quitting-games-private-memory}.
+\newblock \doi{10.5281/zenodo.25078036}.
+
+\bibitem{chen2013}
+T. Chen, V. Forejt, M. Kwiatkowska, A. Simaitis, and C. Wiltsche.
+\newblock On stochastic games with multiple objectives.
+\newblock In \emph{Mathematical Foundations of Computer Science (MFCS 2013)},
+  volume 8087 of \emph{Lecture Notes in Computer Science}, pages 266--277.
+  Springer, 2013. Extended version: Technical Report CS-RR-13-06, University
+  of Oxford.
+\newblock \doi{10.1007/978-3-642-40313-2_25}.
+
+\bibitem{ekvy2008}
+K. Etessami, M. Kwiatkowska, M.~Y. Vardi, and M. Yannakakis.
+\newblock Multi-objective model checking of {Markov} decision processes.
+\newblock \emph{Logical Methods in Computer Science}, 4\penalty0 (4), paper 8,
+  2008.
+\newblock \doi{10.2168/LMCS-4(4:8)2008}.
+
+\bibitem{feller1968}
+W. Feller.
+\newblock \emph{An Introduction to Probability Theory and Its Applications},
+  volume~I.
+\newblock Wiley, New York, third edition, 1968.
+
+\bibitem{gt1997}
+E. Greenshtein and E. Torgersen.
+\newblock Statistical information and expected number of observations for
+  sequential experiments.
+\newblock \emph{Journal of Statistical Planning and Inference}, 59\penalty0
+  (2):\penalty0 229--240, 1997.
+\newblock \doi{10.1016/S0378-3758(96)00114-0}.
+
+\bibitem{ko1994}
+M.~S. Keane and G.~L. O'Brien.
+\newblock A {Bernoulli} factory.
+\newblock \emph{ACM Transactions on Modeling and Computer Simulation},
+  4\penalty0 (2):\penalty0 213--219, 1994.
+\newblock \doi{10.1145/175007.175019}.
+
+\bibitem{np2005}
+{\c S}. Nacu and Y. Peres.
+\newblock Fast simulation of new coins from old.
+\newblock \emph{The Annals of Applied Probability}, 15\penalty0 (1A):\penalty0
+  93--115, 2005.
+\newblock \doi{10.1214/105051604000000549}.
+
+\bibitem{rs2014}
+J.-F. Raskin and O. Sankur.
+\newblock Multiple-environment {Markov} decision processes.
+\newblock In \emph{34th International Conference on Foundation of Software
+  Technology and Theoretical Computer Science (FSTTCS 2014)}, volume~29 of
+  \emph{LIPIcs}, pages 531--543, 2014. Full version: arXiv:1405.4733.
+\newblock \doi{10.4230/LIPIcs.FSTTCS.2014.531}.
+
+\bibitem{ww1948}
+A. Wald and J. Wolfowitz.
+\newblock Optimum character of the sequential probability ratio test.
+\newblock \emph{Annals of Mathematical Statistics}, 19\penalty0 (3):\penalty0
+  326--339, 1948.
+\newblock \doi{10.1214/aoms/1177730197}.
+
+\end{thebibliography}
+
+\end{document}

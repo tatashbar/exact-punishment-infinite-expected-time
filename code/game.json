@@ -1,0 +1,65 @@
+{
+  "testerModes": [
+    "F",
+    "P",
+    "M",
+    "G"
+  ],
+  "testerPolarities": [
+    "+",
+    "-"
+  ],
+  "rootActions": [
+    "Plain",
+    "Signal"
+  ],
+  "rootOutcomes": {
+    "allPlain": "Terminate. Mode-i plus receives u_i and mode-i minus receives 1-u_i.",
+    "oneSignal": "Enter the mode of the unique actual Signaler. Show only the common activation report.",
+    "moreThanOneSignal": "Terminate, all payoffs zero."
+  },
+  "targetVoluntary": {
+    "F": "1",
+    "P": "2/3",
+    "M": "1/6",
+    "G": "1/3"
+  },
+  "monitorRows": {
+    "F": {
+      "U": "1/2",
+      "D": "1/2",
+      "Kill": "0"
+    },
+    "P": {
+      "U": "3/5",
+      "D": "3/20",
+      "Kill": "1/4"
+    },
+    "M": {
+      "U": "3/20",
+      "D": "3/5",
+      "Kill": "1/4"
+    },
+    "G": {
+      "U": "3/10",
+      "D": "3/10",
+      "Kill": "2/5"
+    }
+  },
+  "payoffs": {
+    "voluntaryStop": {
+      "plus": "1",
+      "minus": "0"
+    },
+    "kill": {
+      "plus": "0",
+      "minus": "1"
+    },
+    "never": {
+      "plus": "0",
+      "minus": "1"
+    },
+    "enforcer": "0 for every outcome"
+  },
+  "timing": "Each Continue consumes a date; a later voluntary Stop consumes its own date."
+}

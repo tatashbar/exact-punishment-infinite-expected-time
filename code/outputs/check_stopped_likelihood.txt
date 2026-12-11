@@ -1,0 +1,2 @@
+$ node check_stopped_likelihood.js
+{"targetNativeVoluntaryMasses":["1/1","2/3","1/6","1/3"],"testedDeadlines":"0..72","checkedStoppedAggregates":2701,"result":"PASS"}
